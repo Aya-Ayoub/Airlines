@@ -3,3 +3,4 @@ data/*.csv
 build/
 results/run.*
 results/ref_seq.*
+results/mpi_*
