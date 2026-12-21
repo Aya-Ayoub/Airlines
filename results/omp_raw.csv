@@ -1,0 +1,10 @@
+size,model,run,seconds
+100MB,omp8,1,0.203
+100MB,omp8,2,0.161
+100MB,omp8,3,0.237
+500MB,omp8,1,0.866
+500MB,omp8,2,0.835
+500MB,omp8,3,0.890
+full,omp8,1,1.076
+full,omp8,2,0.960
+full,omp8,3,0.946
