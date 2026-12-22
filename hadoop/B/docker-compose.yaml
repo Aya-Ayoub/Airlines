@@ -1,0 +1,90 @@
+x-hadoop-env: &hadoop-env
+  CORE-SITE.XML_fs.default.name: "hdfs://namenode"
+  CORE-SITE.XML_fs.defaultFS: "hdfs://namenode"
+  HDFS-SITE.XML_dfs.namenode.rpc-address: "namenode:8020"
+  HDFS-SITE.XML_dfs.replication: "3"
+  HDFS-SITE.XML_dfs.namenode.heartbeat.recheck-interval: "10000"
+  MAPRED-SITE.XML_mapreduce.framework.name: "yarn"
+  MAPRED-SITE.XML_yarn.app.mapreduce.am.env: "HADOOP_MAPRED_HOME=$$HADOOP_HOME"
+  MAPRED-SITE.XML_mapreduce.map.env: "HADOOP_MAPRED_HOME=$$HADOOP_HOME"
+  MAPRED-SITE.XML_mapreduce.reduce.env: "HADOOP_MAPRED_HOME=$$HADOOP_HOME"
+  YARN-SITE.XML_yarn.resourcemanager.hostname: "resourcemanager"
+  YARN-SITE.XML_yarn.nm.liveness-monitor.expiry-interval-ms: "30000"
+  YARN-SITE.XML_yarn.nodemanager.aux-services: "mapreduce_shuffle"
+  YARN-SITE.XML_yarn.nodemanager.pmem-check-enabled: "false"
+  YARN-SITE.XML_yarn.nodemanager.vmem-check-enabled: "false"
+  YARN-SITE.XML_yarn.nodemanager.resource.memory-mb: "2048"
+  YARN-SITE.XML_yarn.scheduler.maximum-allocation-mb: "2048"
+  HADOOP_HEAPSIZE_MAX: "512m"
+  MAPRED-SITE.XML_mapreduce.map.memory.mb: "1024"
+  MAPRED-SITE.XML_mapreduce.map.java.opts: "-Xmx512m"
+  MAPRED-SITE.XML_mapreduce.reduce.memory.mb: "1024"
+  MAPRED-SITE.XML_mapreduce.reduce.java.opts: "-Xmx512m"
+  MAPRED-SITE.XML_yarn.app.mapreduce.am.resource.mb: "1024"
+  MAPRED-SITE.XML_yarn.app.mapreduce.am.command-opts: "-Xmx512m"
+  CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.maximum-am-resource-percent: "0.5"
+  CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.queues: "default"
+  CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.capacity: "100"
+
+services:
+  namenode:
+    image: apache/hadoop:3
+    hostname: namenode
+    container_name: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - 9870:9870
+    environment:
+      <<: *hadoop-env
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+  datanode1:
+    image: apache/hadoop:3
+    hostname: datanode1
+    container_name: datanode1
+    command: ["hdfs", "datanode"]
+    environment:
+      <<: *hadoop-env
+  datanode2:
+    image: apache/hadoop:3
+    hostname: datanode2
+    container_name: datanode2
+    command: ["hdfs", "datanode"]
+    environment:
+      <<: *hadoop-env
+  datanode3:
+    image: apache/hadoop:3
+    hostname: datanode3
+    container_name: datanode3
+    command: ["hdfs", "datanode"]
+    environment:
+      <<: *hadoop-env
+  resourcemanager:
+    image: apache/hadoop:3
+    hostname: resourcemanager
+    container_name: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports:
+      - 8088:8088
+    environment:
+      <<: *hadoop-env
+  nodemanager1:
+    image: apache/hadoop:3
+    hostname: nodemanager1
+    container_name: nodemanager1
+    command: ["yarn", "nodemanager"]
+    environment:
+      <<: *hadoop-env
+  nodemanager2:
+    image: apache/hadoop:3
+    hostname: nodemanager2
+    container_name: nodemanager2
+    command: ["yarn", "nodemanager"]
+    environment:
+      <<: *hadoop-env
+  nodemanager3:
+    image: apache/hadoop:3
+    hostname: nodemanager3
+    container_name: nodemanager3
+    command: ["yarn", "nodemanager"]
+    environment:
+      <<: *hadoop-env
