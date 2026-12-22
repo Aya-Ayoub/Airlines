@@ -1,0 +1,10 @@
+DFS Used: 1350701056 (1.26 GB)
+Name: 172.28.0.2:9866 (datanode1.b_default)
+Hostname: datanode1
+DFS Used: 675332096 (644.05 MB)
+Name: 172.28.0.3:9866 (datanode2.b_default)
+Hostname: datanode2
+DFS Used: 36864 (36 KB)
+Name: 172.28.0.4:9866 (datanode3.b_default)
+Hostname: datanode3
+DFS Used: 675332096 (644.05 MB)
